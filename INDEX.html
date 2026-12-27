@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Sandhya Enterprises — Jio Distributor</title>
+  <style>
+    :root {
+      --navy-dark: #071933;
+      --navy: #0e2e57;
+      --navy-light: #164073;
+      --gold: #e0bd66;
+      --gold-light: #f4da8c;
+      --yellow: #ffd600;
+      --wa-green: #25d366;
+      --wa-dark: #1aa34a;
+      --white: #ffffff;
+      --text-muted: #c9d6e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: linear-gradient(180deg, #071933 0%, #0d2a50 45%, #071933 100%);
+      color: var(--white);
+      min-height: 100vh;
+      padding-bottom: 110px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header Card */
+    .header {
+      background: linear-gradient(135deg, #0f3566 0%, #071933 100%);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .welcome {
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .brand {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: var(--white);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+      line-height: 1.15;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #c99d3b, #f4da8c, #c99d3b);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 5px 18px;
+      border-radius: 30px;
+      margin: 10px 0 10px;
+      letter-spacing: 1px;
+    }
+
+    .prop {
+      font-size: 13px;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .quick-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--yellow);
+      color: var(--navy-dark);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-top: 12px;
+      box-shadow: 0 4px 12px rgba(255, 214, 0, 0.25);
+    }
+
+    /* Section Title */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 2px 10px;
+    }
+
+    .section-title h2 {
+      font-size: 16px;
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    .section-title span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Product Cards */
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(224, 189, 102, 0.35);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .product-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .product-card.selected {
+      background: linear-gradient(135deg, rgba(224, 189, 102, 0.2), rgba(37, 211, 102, 0.14));
+      border: 2px solid var(--yellow);
+      box-shadow: 0 0 0 2px rgba(255, 214, 0, 0.15);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #164073, #0b2447);
+      border: 1px solid rgba(224, 189, 102, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .prod-info {
+      flex: 1;
+    }
+
+    .prod-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .prod-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .tag-free {
+      background: #1aa34a;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .tag-hot {
+      background: var(--yellow);
+      color: var(--navy-dark);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .prod-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.38;
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 900;
+      color: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .product-card.selected .check-circle {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--navy-dark);
+    }
+
+    /* Customer Details Form */
+    .form-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(224, 189, 102, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 16px;
+    }
+
+    .form-card h3 {
+      font-size: 14px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(224, 189, 102, 0.4);
+      background: rgba(7, 25, 51, 0.85);
+      color: var(--white);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--yellow);
+    }
+
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(7, 25, 51, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1.5px solid var(--gold);
+      padding: 12px 16px;
+      z-index: 99;
+    }
+
+    .bottom-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .count-info {
+      font-size: 12px;
+      color: var(--gold-light);
+      min-width: 82px;
+      line-height: 1.25;
+    }
+
+    .count-info strong {
+      display: block;
+      font-size: 15px;
+      color: var(--yellow);
+    }
+
+    .wa-btn {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--wa-green), var(--wa-dark));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+    }
+
+    .wa-btn:active {
+      transform: scale(0.98);
+    }
+
+    .alert-msg {
+      color: var(--yellow);
+      font-size: 12px;
+      text-align: center;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 16px;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="welcome">★ Welcome To ★</div>
+      <div class="brand">SANDHYA ENTERPRISES</div>
+      <div class="badge">★ JIO DISTRIBUTOR ★</div>
+      <div class="prop">Proprietor: Avdhesh Kumar</div>
+      <a class="quick-call" href="tel:+917479584179">📞 Call Now: 7479584179</a>
+    </div>
+
+    <!-- Product List -->
+    <div class="section-title">
+      <h2>उपलब्ध Jio सेवाएं / प्रोडक्ट</h2>
+      <span>पसंद के कार्ड पर टैप करें</span>
+    </div>
+
+    <div class="product-list" id="productList"></div>
+
+    <!-- Optional Customer Info -->
+    <div class="form-card">
+      <h3>आपकी जानकारी (वैकल्पिक / Optional)</h3>
+      <div class="field">
+        <label for="custName">आपका नाम</label>
+        <input id="custName" type="text" placeholder="जैसे: राहुल कुमार" />
+      </div>
+      <div class="field">
+        <label for="custAddr">गाँव / पता</label>
+        <input id="custAddr" type="text" placeholder="अपना गाँव या बाजार का नाम लिखें" />
+      </div>
+      <div class="field">
+        <label for="custNote">कोई अन्य सवाल / संदेश</label>
+        <textarea id="custNote" rows="2" placeholder="जैसे: कब तक मिलेगा या कितने का प्लान है?"></textarea>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      धन्यवाद! फिर पधारें • Sandhya Enterprises (Jio Distributor)
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Action Bar -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div class="count-info">
+        चुने गए आइटम
+        <strong id="selectedCount">0 Selected</strong>
+      </div>
+      <button class="wa-btn" id="sendWaBtn" onclick="sendWhatsApp()">
+        <span>💬 WhatsApp पर भेजें</span>
+      </button>
+    </div>
+    <div class="alert-msg" id="alertMsg">कृपया पहले कम से कम 1 सेवा / प्रोडक्ट चुनें!</div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: "port",
+        icon: "🔄",
+        title: "SIM Port to Jio",
+        badge: "FREE",
+        badgeClass: "tag-free",
+        desc: "किसी भी कंपनी के सिम कार्ड को Jio में पोर्ट करवाएं — बिल्कुल FREE",
+        waText: "किसी भी कंपनी के सिम कार्ड को Jio में पोर्ट करवाएं (बिल्कुल FREE)"
+      },
+      {
+        id: "new_sim",
+        icon: "📶",
+        title: "नया Jio सिम कार्ड",
+        badge: "FREE SIM",
+        badgeClass: "tag-free",
+        desc: "सिम कार्ड बिल्कुल FREE, सिर्फ रिचार्ज के पैसे लगेंगे",
+        waText: "नया Jio सिम कार्ड (सिम फ्री, सिर्फ रिचार्ज के पैसे लगेंगे)"
+      },
+      {
+        id: "bharat_v4",
+        icon: "📱",
+        title: "JioPhone Bharat - V4",
+        badge: "POPULAR",
+        badgeClass: "tag-hot",
+        desc: "4G कीपैड स्मार्टफोन मॉडल V4 उपलब्ध",
+        waText: "JioPhone Bharat - V4"
+      },
+      {
+        id: "bharat_b2",
+        icon: "📱",
+        title: "JioPhone Bharat - B2",
+        badge: "",
+        badgeClass: "",
+        desc: "4G कीपैड स्मार्टफोन मॉडल B2 उपलब्ध",
+        waText: "JioPhone Bharat - B2"
+      },
+      {
+        id: "bharat_b3",
+        icon: "📱",
+        title: "JioPhone Bharat - B3",
+        badge: "",
+        badgeClass: "",
+        desc: "4G कीपैड स्मार्टफोन मॉडल B3 उपलब्ध",
+        waText: "JioPhone Bharat - B3"
+      },
+      {
+        id: "airfiber",
+        icon: "📡",
+        title: "Jio AirFiber",
+        badge: "FAST WiFi",
+        badgeClass: "tag-hot",
+        desc: "घर और दुकान के लिए हाई-स्पीड वायरलेस इंटरनेट कनेक्शन",
+        waText: "Jio AirFiber कनेक्शन"
+      },
+      {
+        id: "recharge",
+        icon: "⚡",
+        title: "Jio रिचार्ज",
+        badge: "",
+        badgeClass: "",
+        desc: "सभी मोबाइल प्लान और AirFiber रिचार्ज उपलब्ध",
+        waText: "Jio रिचार्ज"
+      }
+    ];
+
+    const selected = new Set();
+    const listEl = document.getElementById("productList");
+    const countEl = document.getElementById("selectedCount");
+    const alertEl = document.getElementById("alertMsg");
+
+    function renderProducts() {
+      listEl.innerHTML = "";
+      PRODUCTS.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "product-card" + (selected.has(item.id) ? " selected" : "");
+        card.onclick = () => toggleItem(item.id);
+        card.innerHTML = `
+          <div class="icon-box">${item.icon}</div>
+          <div class="prod-info">
+            <div class="prod-title-row">
+              <span class="prod-title">${item.title}</span>
+              ${item.badge ? `<span class="${item.badgeClass}">${item.badge}</span>` : ""}
+            </div>
+            <div class="prod-desc">${item.desc}</div>
+          </div>
+          <div class="check-circle">✓</div>
+        `;
+        listEl.appendChild(card);
+      });
+      countEl.textContent = selected.size + " Selected";
+    }
+
+    function toggleItem(id) {
+      if (selected.has(id)) {
+        selected.delete(id);
+      } else {
+        selected.add(id);
+      }
+      alertEl.style.display = "none";
+      renderProducts();
+    }
+
+    function sendWhatsApp() {
+      if (selected.size === 0) {
+        alertEl.style.display = "block";
+        return;
+      }
+
+      const items = PRODUCTS
+        .filter(p => selected.has(p.id))
+        .map((p, i) => `${i + 1}. ${p.waText}`)
+        .join("\n");
+
+      const name = document.getElementById("custName").value.trim();
+      const addr = document.getElementById("custAddr").value.trim();
+      const note = document.getElementById("custNote").value.trim();
+
+      let msg = `नमस्ते Sandhya Enterprises (Jio Distributor)!\nमुझे नीचे चुनी गई सेवा/प्रोडक्ट की जानकारी चाहिए:\n\n${items}`;
+      if (name) msg += `\n\nनाम: ${name}`;
+      if (addr) msg += `\nपता: ${addr}`;
+      if (note) msg += `\nसंदेश: ${note}`;
+
+      const url = "https://wa.me/917479584179?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
